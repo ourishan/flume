@@ -1,5 +1,4 @@
-import React from "react";
-import { useId } from "@reach/auto-id";
+import React, { useId } from "react";
 import Stage from "./components/Stage/Stage";
 import Node from "./components/Node/Node";
 import Comment from "./components/Comment/Comment";

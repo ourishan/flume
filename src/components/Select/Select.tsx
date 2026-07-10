@@ -1,6 +1,6 @@
 import React from "react";
 import selectStyles from "../Select/Select.css";
-import { Portal } from "react-portal";
+import { Portal } from "../Portal/Portal";
 import ContextMenu from "../ContextMenu/ContextMenu";
 import styles from "./Select.css";
 import { SelectOption } from "../../types";

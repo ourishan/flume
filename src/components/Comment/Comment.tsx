@@ -4,7 +4,7 @@ import Draggable from "../Draggable/Draggable";
 import ContextMenu from "../ContextMenu/ContextMenu";
 import ColorPicker from "../ColorPicker/ColorPicker";
 import { StageContext } from "../../context";
-import { Portal } from "react-portal";
+import { Portal } from "../Portal/Portal";
 import clamp from "lodash/clamp";
 import { Colors, Coordinate, SelectOption, StageState } from "../../types";
 import { CommentAction, CommentActionTypes } from "../../commentsReducer";

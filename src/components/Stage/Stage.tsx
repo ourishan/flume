@@ -1,6 +1,6 @@
 import React, { MouseEventHandler } from "react";
 import styles from "./Stage.css";
-import { Portal } from "react-portal";
+import { Portal } from "../Portal/Portal";
 import ContextMenu from "../ContextMenu/ContextMenu";
 import { NodeTypesContext, NodeDispatchContext } from "../../context";
 import Draggable from "../Draggable/Draggable";

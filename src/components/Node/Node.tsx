@@ -7,7 +7,7 @@ import {
   CacheContext
 } from "../../context";
 import { getPortRect, calculateCurve } from "../../connectionCalculator";
-import { Portal } from "react-portal";
+import { Portal } from "../Portal/Portal";
 import ContextMenu from "../ContextMenu/ContextMenu";
 import IoPorts from "../IoPorts/IoPorts";
 import Draggable from "../Draggable/Draggable";

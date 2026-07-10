@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./IoPorts.css";
-import { Portal } from "react-portal";
+import { Portal } from "../Portal/Portal";
 import {
   NodeDispatchContext,
   ConnectionRecalculateContext,

@@ -3,14 +3,11 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var React = require('react');
-var ReactDOM = require('react-dom');
-var PropTypes = require('prop-types');
+var reactDom = require('react-dom');
 
 function _interopDefaultLegacy (e) { return e && typeof e === 'object' && 'default' in e ? e : { 'default': e }; }
 
 var React__default = /*#__PURE__*/_interopDefaultLegacy(React);
-var ReactDOM__default = /*#__PURE__*/_interopDefaultLegacy(ReactDOM);
-var PropTypes__default = /*#__PURE__*/_interopDefaultLegacy(PropTypes);
 
 function _typeof(o) {
   "@babel/helpers - typeof";
@@ -132,137 +129,28 @@ var css$d = ".Stage_wrapper__1X5K_ {\n  width: 100%;\n  height: 100%;\n  min-hei
 var styles$d = {"wrapper":"Stage_wrapper__1X5K_","transformWrapper":"Stage_transformWrapper__3CfIp","scaleWrapper":"Stage_scaleWrapper__2Y7Ck"};
 styleInject(css$d);
 
-var canUseDOM = !!(typeof window !== 'undefined' && window.document && window.document.createElement);
-
-var _createClass$2 = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
-
-function _classCallCheck$2(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function _possibleConstructorReturn$2(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
-
-function _inherits$2(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
-
-var Portal$3 = function (_React$Component) {
-  _inherits$2(Portal, _React$Component);
-
-  function Portal() {
-    _classCallCheck$2(this, Portal);
-
-    return _possibleConstructorReturn$2(this, (Portal.__proto__ || Object.getPrototypeOf(Portal)).apply(this, arguments));
-  }
-
-  _createClass$2(Portal, [{
-    key: 'componentWillUnmount',
-    value: function componentWillUnmount() {
-      if (this.defaultNode) {
-        document.body.removeChild(this.defaultNode);
-      }
-      this.defaultNode = null;
+var Portal = function Portal(_ref) {
+  var children = _ref.children,
+    node = _ref.node;
+  var _React$useState = React__default["default"].useState(function () {
+      var el = document.createElement("div");
+      el.setAttribute("data-flume-portal", "true");
+      return el;
+    }),
+    _React$useState2 = _slicedToArray(_React$useState, 1),
+    container = _React$useState2[0];
+  React__default["default"].useEffect(function () {
+    if (node) {
+      return;
     }
-  }, {
-    key: 'render',
-    value: function render() {
-      if (!canUseDOM) {
-        return null;
-      }
-      if (!this.props.node && !this.defaultNode) {
-        this.defaultNode = document.createElement('div');
-        document.body.appendChild(this.defaultNode);
-      }
-      return ReactDOM__default["default"].createPortal(this.props.children, this.props.node || this.defaultNode);
-    }
-  }]);
-
-  return Portal;
-}(React__default["default"].Component);
-
-Portal$3.propTypes = {
-  children: PropTypes__default["default"].node.isRequired,
-  node: PropTypes__default["default"].any
+    document.body.appendChild(container);
+    return function () {
+      document.body.removeChild(container);
+    };
+  }, [container, node]);
+  var target = node || container;
+  return target ? /*#__PURE__*/reactDom.createPortal(children, target) : null;
 };
-
-var Portalv4 = Portal$3;
-
-var _createClass$1 = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
-
-function _classCallCheck$1(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function _possibleConstructorReturn$1(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
-
-function _inherits$1(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
-
-var Portal$2 = function (_React$Component) {
-  _inherits$1(Portal, _React$Component);
-
-  function Portal() {
-    _classCallCheck$1(this, Portal);
-
-    return _possibleConstructorReturn$1(this, (Portal.__proto__ || Object.getPrototypeOf(Portal)).apply(this, arguments));
-  }
-
-  _createClass$1(Portal, [{
-    key: 'componentDidMount',
-    value: function componentDidMount() {
-      this.renderPortal();
-    }
-  }, {
-    key: 'componentDidUpdate',
-    value: function componentDidUpdate(props) {
-      this.renderPortal();
-    }
-  }, {
-    key: 'componentWillUnmount',
-    value: function componentWillUnmount() {
-      ReactDOM__default["default"].unmountComponentAtNode(this.defaultNode || this.props.node);
-      if (this.defaultNode) {
-        document.body.removeChild(this.defaultNode);
-      }
-      this.defaultNode = null;
-      this.portal = null;
-    }
-  }, {
-    key: 'renderPortal',
-    value: function renderPortal(props) {
-      if (!this.props.node && !this.defaultNode) {
-        this.defaultNode = document.createElement('div');
-        document.body.appendChild(this.defaultNode);
-      }
-
-      var children = this.props.children;
-      // https://gist.github.com/jimfb/d99e0678e9da715ccf6454961ef04d1b
-      if (typeof this.props.children.type === 'function') {
-        children = React__default["default"].cloneElement(this.props.children);
-      }
-
-      this.portal = ReactDOM__default["default"].unstable_renderSubtreeIntoContainer(this, children, this.props.node || this.defaultNode);
-    }
-  }, {
-    key: 'render',
-    value: function render() {
-      return null;
-    }
-  }]);
-
-  return Portal;
-}(React__default["default"].Component);
-
-var LegacyPortal = Portal$2;
-
-
-Portal$2.propTypes = {
-  children: PropTypes__default["default"].node.isRequired,
-  node: PropTypes__default["default"].any
-};
-
-var Portal = void 0;
-
-if (ReactDOM__default["default"].createPortal) {
-  Portal = Portalv4;
-} else {
-  Portal = LegacyPortal;
-}
-
-var Portal$1 = Portal;
 
 var css$c = ".ContextMenu_menuWrapper__1BheJ{\n  position: fixed;\n  z-index: 9999;\n  background: rgba(29, 32, 34, 0.95);\n  border-radius: 5px;\n  box-shadow: 0px 6px 7px rgba(0,0,0,.3);\n  border: 1px solid rgba(0,0,0,.4);\n  font-size: 14px;\n  max-width: 300px;\n  min-width: 150px;\n  font-family: Helvetica, sans-serif;\n  line-height: 1.15;\n  outline: none;\n}\n@supports (backdrop-filter: blur(6px)){\n  .ContextMenu_menuWrapper__1BheJ{\n    backdrop-filter: blur(6px);\n    background: rgba(29, 32, 34, 0.8);\n  }\n}\n.ContextMenu_menuHeader__1Cw58{\n  padding: 5px;\n  border-bottom: 1px solid rgba(255,255,255,.1);\n  display: flex;\n  flex-direction: column;\n}\n.ContextMenu_menuLabel__158Pv{\n  margin: 0px;\n  color: #fff;\n  font-size: 16px;\n  font-weight: 600;\n}\n.ContextMenu_optionsWrapper__2YK_z{\n  max-height: 300px;\n  overflow-y: auto;\n  display: flex;\n  flex-direction: column;\n}\n.ContextMenu_menuFilter__1goBp{\n  border: none;\n  background: none;\n  height: 24px;\n  flex: 1 1 auto;\n  width: 100%;\n  outline: none;\n  color: #fff;\n}\n.ContextMenu_menuFilter__1goBp::placeholder{\n    font-style: italic;\n  }\n.ContextMenu_option__33MDL{\n  display: flex;\n  flex-direction: column;\n  flex-shrink: 0;\n  padding: 5px;\n  border-bottom: 1px solid rgba(255,255,255,.1);\n  color: #ffffff;\n}\n.ContextMenu_option__33MDL:last-child{\n    border-bottom: none;\n  }\n.ContextMenu_option__33MDL:hover{\n    background: rgba(255,255,255,.05);\n  }\n.ContextMenu_option__33MDL label{\n    margin-bottom: 5px;\n    user-select: none;\n  }\n.ContextMenu_option__33MDL label:last-child{\n      margin-bottom: 0px;\n    }\n.ContextMenu_option__33MDL p{\n    margin: 0px;\n    font-style: italic;\n    font-size: 12px;\n    color: rgb(182, 186, 194);\n    user-select: none;\n  }\n.ContextMenu_option__33MDL[data-selected=true]{\n    background: rgba(255,255,255,.05);\n  }\n.ContextMenu_emptyText__2rcXy{\n  color: #fff;\n  padding: 5px;\n}\n";
 var styles$c = {"menuWrapper":"ContextMenu_menuWrapper__1BheJ","menuHeader":"ContextMenu_menuHeader__1Cw58","menuLabel":"ContextMenu_menuLabel__158Pv","optionsWrapper":"ContextMenu_optionsWrapper__2YK_z","menuFilter":"ContextMenu_menuFilter__1goBp","option":"ContextMenu_option__33MDL","emptyText":"ContextMenu_emptyText__2rcXy"};
@@ -5591,7 +5479,7 @@ var Stage = function Stage(_ref) {
     },
     disabled: disablePan || spaceToPan && !spaceIsPressed,
     "data-flume-stage": true
-  }, menuOpen ? (/*#__PURE__*/React__default["default"].createElement(Portal$1, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
+  }, menuOpen ? (/*#__PURE__*/React__default["default"].createElement(Portal, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
     x: menuCoordinates.x,
     y: menuCoordinates.y,
     options: menuOptions,
@@ -5826,7 +5714,7 @@ var Select = function Select(_ref) {
     className: styles$5.wrapper,
     ref: wrapper,
     onClick: openDrawer
-  }, placeholder)), drawerOpen && (/*#__PURE__*/React__default["default"].createElement(Portal$1, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
+  }, placeholder)), drawerOpen && (/*#__PURE__*/React__default["default"].createElement(Portal, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
     x: drawerCoordinates.x,
     y: drawerCoordinates.y,
     emptyText: "There are no options",
@@ -6425,7 +6313,7 @@ var Port = function Port(_ref7) {
       e.stopPropagation();
     },
     ref: port
-  }), isDragging && !isInput ? (/*#__PURE__*/React__default["default"].createElement(Portal$1, {
+  }), isDragging && !isInput ? (/*#__PURE__*/React__default["default"].createElement(Portal, {
     node: document.getElementById("".concat(DRAG_CONNECTION_ID).concat(editorId))
   }, /*#__PURE__*/React__default["default"].createElement(Connection, {
     from: dragStartCoordinates,
@@ -6604,7 +6492,7 @@ var Node = function Node(_ref) {
     connections: connections,
     updateNodeConnections: updateNodeConnections,
     inputData: inputData
-  }), menuOpen ? (/*#__PURE__*/React__default["default"].createElement(Portal$1, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
+  }), menuOpen ? (/*#__PURE__*/React__default["default"].createElement(Portal, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
     x: menuCoordinates.x,
     y: menuCoordinates.y,
     options: _toConsumableArray(deletable !== false ? [{
@@ -7199,7 +7087,7 @@ var Comment = function Comment(_ref) {
     onDrag: handleResize,
     onDragEnd: handleResizeEnd,
     "data-flume-component": "comment-resize-handle"
-  }), menuOpen ? (/*#__PURE__*/React__default["default"].createElement(Portal$1, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
+  }), menuOpen ? (/*#__PURE__*/React__default["default"].createElement(Portal, null, /*#__PURE__*/React__default["default"].createElement(ContextMenu, {
     hideFilter: true,
     label: "Comment Options",
     x: menuCoordinates.x,
@@ -7219,7 +7107,7 @@ var Comment = function Comment(_ref) {
     }],
     onRequestClose: closeContextMenu,
     onOptionSelected: handleMenuOption
-  }))) : null, isPickingColor ? (/*#__PURE__*/React__default["default"].createElement(Portal$1, null, /*#__PURE__*/React__default["default"].createElement(ColorPicker, {
+  }))) : null, isPickingColor ? (/*#__PURE__*/React__default["default"].createElement(Portal, null, /*#__PURE__*/React__default["default"].createElement(ColorPicker, {
     x: colorPickerCoordinates.x,
     y: colorPickerCoordinates.y,
     onRequestClose: handleRequestClose,
